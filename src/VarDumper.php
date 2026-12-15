@@ -1725,7 +1725,7 @@ class VarDumper
                     unset($meta['tags']);
                 }
 
-                if ($prop->isProtected() || $prop->isPrivate()) {
+                if (PHP_VERSION_ID < 80100 && ($prop->isProtected() || $prop->isPrivate())) {
                     $prop->setAccessible(true);
                 }
 
